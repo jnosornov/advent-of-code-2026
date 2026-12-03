@@ -4,32 +4,40 @@ import sample03 from "./sample.03.js";
 import sample04 from "./sample.04.js";
 import puzzle from "./puzzle.js";
 
-function fulminatingFarmland(waypoints) {
-  let robotTravelDistance = 0;
-  const WAYPOINTS_PATTERN = "roygbv";
-  let waypointsWindow = `${WAYPOINTS_PATTERN}${WAYPOINTS_PATTERN[0]}`;
+function fulminatingFarmland({ waypoints, pattern = "roygbv" }) {
+  let distance = 0;
+  let destinationWaypoint = null;
+  let originWaypoint = pattern[0];
 
-  for (let i = 0; i <= waypoints.length - 1; i++) {
-    for (let j = 0; j <= waypointsWindow.length - 1; j++) {
-      const isWaypoint = waypointsWindow[j] == waypoints[i] && j !== 0;
-      if (!isWaypoint) continue;
+  const patternWaypointIdx = Object.fromEntries(
+    Array.from(pattern, (waypoint, index) => [waypoint, index + 1]),
+  );
 
-      robotTravelDistance += j;
+  for (let i = 0; i < waypoints.length; i++) {
+    destinationWaypoint = waypoints[i];
 
-      const head = waypointsWindow.slice(j, -1);
-      const tail = `${waypointsWindow.slice(0, j)}${head[0] || waypointsWindow[0]}`;
-      waypointsWindow = `${head}${tail}`;
-
-      break;
+    if (destinationWaypoint === originWaypoint) {
+      distance += pattern.length;
+      originWaypoint = destinationWaypoint;
+      continue;
     }
+
+    distance +=
+      patternWaypointIdx[destinationWaypoint] > patternWaypointIdx[originWaypoint]
+        ? patternWaypointIdx[destinationWaypoint] - patternWaypointIdx[originWaypoint]
+        : patternWaypointIdx[pattern.slice(-1)] -
+          patternWaypointIdx[originWaypoint] +
+          patternWaypointIdx[destinationWaypoint];
+
+    originWaypoint = destinationWaypoint;
   }
 
-  return robotTravelDistance;
+  return distance;
 }
 
-fulminatingFarmland(sample01);
-fulminatingFarmland(sample02);
-fulminatingFarmland(sample03);
-fulminatingFarmland(sample04);
+fulminatingFarmland({ waypoints: sample01 });
+fulminatingFarmland({ waypoints: sample02 });
+fulminatingFarmland({ waypoints: sample03 });
+fulminatingFarmland({ waypoints: sample04 });
 
-fulminatingFarmland(puzzle);
+fulminatingFarmland({ waypoints: puzzle });
