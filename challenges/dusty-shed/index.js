@@ -1,33 +1,30 @@
-import sample from "./sample.js";
 import puzzle from "./puzzle.js";
 
-function dustyShed(containers) {
-  const RARE_CONTAINERS_CAP = 3;
-  const COMMON_CONTAINERS_CAP = 3;
-  const containerCounts = new Map();
+function mostOcurring(containers) {
+  const counters = {};
 
-  for (const item in containers) {
-    const container = containers[item];
-    const count = (containerCounts.get(container) | 0) + 1;
-    containerCounts.set(container, count);
+  for (const value of containers) {
+    counters[value] = (counters[value] | 0) + 1;
   }
 
-  const sortedContainerCounts = [...containerCounts.entries()].sort((a, b) => b[1] - a[1]);
+  const entries = Object.entries(counters).sort((a, b) => b[1] - a[1]);
+  const [a, b, c] = entries.slice(0, 3).map((value, _) => value[0]);
 
-  return {
-    commonContainerWeight: new Map(sortedContainerCounts.slice(0, COMMON_CONTAINERS_CAP))
-      .keys()
-      .reduce((accum, current) => accum * current),
-    rareContainerWeight: new Map(
-      sortedContainerCounts.slice(
-        sortedContainerCounts.length - RARE_CONTAINERS_CAP,
-        sortedContainerCounts.length,
-      ),
-    )
-      .keys()
-      .reduce((accum, current) => accum * current),
-  };
+  return a * b * c;
 }
 
-dustyShed(sample);
-dustyShed(puzzle);
+function leastOcurring(containers) {
+  const counters = {};
+
+  for (const value of containers) {
+    counters[value] = (counters[value] | 0) + 1;
+  }
+
+  const entries = Object.entries(counters).sort((a, b) => a[1] - b[1]);
+  const [a, b, c] = entries.slice(0, 3).map((value, _) => value[0]);
+
+  return a * b * c;
+}
+
+console.log(mostOcurring(puzzle));
+console.log(leastOcurring(puzzle));
