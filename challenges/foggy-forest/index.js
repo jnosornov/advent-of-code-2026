@@ -1,6 +1,6 @@
 import Grid from "../../grid.js";
 
-const grid = await Grid.fromFile("sample.11.thirty-squares");
+const grid = await Grid.fromFile("puzzle");
 
 function countSquares(grid) {
   let squares = 0;
