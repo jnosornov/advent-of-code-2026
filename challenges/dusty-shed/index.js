@@ -1,4 +1,14 @@
-import puzzle from "./puzzle.js";
+import { readLines } from "../../file-reader.js";
+
+const containers = [];
+const lines = readLines("./puzzle");
+
+while (true) {
+  const { value: line, done } = await lines.next();
+  if (done) break;
+
+  containers.push(line);
+}
 
 function mostOcurring(containers) {
   const counters = {};
@@ -26,5 +36,5 @@ function leastOcurring(containers) {
   return a * b * c;
 }
 
-console.log(mostOcurring(puzzle));
-console.log(leastOcurring(puzzle));
+console.log(mostOcurring(containers));
+console.log(leastOcurring(containers));
